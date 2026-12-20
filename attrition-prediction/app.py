@@ -1,11 +1,18 @@
+from pathlib import Path
+
 import json, joblib
 import pandas as pd
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-meta = json.load(open("models/meta.json", encoding="utf-8"))
-scaler = joblib.load("models/scaler.pkl")
-models = {n: joblib.load(f"models/{n}.pkl") for n in ["LogReg", "RandomForest", "XGBoost"]}
+# Resolve against this module so both Docker and local launches find the models.
+MODEL_DIR = Path(__file__).resolve().parent / "powerbi" / "models"
+meta = json.loads((MODEL_DIR / "meta.json").read_text(encoding="utf-8"))
+scaler = joblib.load(MODEL_DIR / "scaler.pkl")
+models = {
+    name: joblib.load(MODEL_DIR / f"{name}.pkl")
+    for name in ("LogReg", "RandomForest", "XGBoost")
+}
 
 def prepare(data: dict) -> pd.DataFrame:
     row = pd.DataFrame([data])[meta["raw_columns"]]
@@ -32,8 +39,9 @@ def predict(data: dict) -> dict:
     return out
 
 app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins=["*"],
-allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+)
 
 @app.get("/")
 def home():

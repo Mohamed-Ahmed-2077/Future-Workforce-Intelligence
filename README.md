@@ -1,202 +1,252 @@
-# Future Workforce Intelligence
-### HR Analytics, Machine Learning & Future Skills Intelligence
-## 🚀 Live Demo### [📊 Employee Attrition Risk Prediction](https://youssef-mohamed-prog.github.io/ttrition-project/)Helps HR teams identify employees at risk of leaving before it happens. It analyzes employee data using three Machine Learning models (Logistic Regression, Random Forest, and XGBoost) and shows the level of attrition risk, so managers can take action early.### [🤖 Solo Leveling – AI Assistant](https://hr-assistant-vw2d.onrender.com/)Supports career growth and self-development. Ask it about jobs, labor market needs, and required skills to decide what to learn next and prepare for the job you want.
-## 1. Project Overview
-Future Workforce Intelligence is a data analytics project designed to help organizations understand their current workforce, analyze employee attrition, identify skill gaps, and explore future workforce trends.
+<h1 align="center">Future Workforce Intelligence</h1>
+<p align="center"><strong>Employee Attrition Prediction &amp; Skills Gap Analysis</strong><br>Developed by Team NEXORA</p>
 
-The project combines HR Analytics, Machine Learning, and Job & Skills Intelligence to transform data into meaningful insights that support better workforce planning and management decisions.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-245885?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F3C32F?style=flat-square">
+  <img alt="Machine Learning" src="https://img.shields.io/badge/Machine_Learning-6845A3?style=flat-square">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-B64E12?style=flat-square&amp;logo=scikitlearn&amp;logoColor=white">
+  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-9F3148?style=flat-square">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-007D71?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
+</p>
 
-It provides an integrated view of current employees, employee attrition patterns, occupational skills, emerging technologies, and future workforce requirements.
+A workforce analytics project combining machine learning and Power BI to predict employee attrition, analyze skill gaps, and explore future workforce trends.
 
-The project also includes Solo Leveling, an AI assistant that helps users explore jobs, labor market needs, required skills, and self-development.
+**[Power BI report](dashboard/future-workforce-intelligence.pbix) · [Technical report](docs/technical-report.pdf) · [Presentation](docs/project-presentation.pptx) · [Model results](#model-performance) · [Local setup](#getting-started)**
 
-## 2. Project Objectives
+## Live demos
 
-- Analyze workforce demographics and employee distribution.
-- Understand employee attrition patterns and contributing factors.
-- Use Machine Learning to estimate employee attrition risk.
-- Explore job roles, occupational skills, and required technologies.
-- Identify skill gaps between current workforce requirements and future job trends.
-- Support workforce planning and training decisions through data-driven insights.
-- Provide an AI assistant that guides users in career exploration and self-development.
+| Demo | What to try |
+| --- | --- |
+| [Employee Attrition Risk Prediction ↗](https://youssef-mohamed-prog.github.io/ttrition-project/) | Select a sample employee to compare three risk estimates and inspect the factors behind them. |
+| [Solo Leveling · AI Career Assistant ↗](https://hr-assistant-vw2d.onrender.com/) | Ask in Arabic about a career path, the skills it requires and what to study first. |
 
-## 3. Data Sources
+The screenshots below also let you explore the project without starting the hosted services.
 
-The project uses three main data sources:
+## Project overview
 
-### IBM HR Analytics Employee Attrition Dataset
+The project brings together workforce records, occupational requirements and labor market projections. The Power BI report includes six analytical pages, a home page and an AI workforce assistant. The prediction service uses the synthetic IBM HR dataset. The skills analysis connects job roles to O*NET occupations and World Economic Forum (WEF) trends.
 
-Used to analyze employee information, workforce distribution, job satisfaction, and attrition patterns.
+## Project objectives
 
-- 1,470 employee records.
-- 35 original columns.
+- Describe workforce demographics and analyze factors associated with employee attrition.
+- Compare three classifiers for identifying employees at risk of leaving.
+- Explore job roles, tasks, skills and technology requirements.
+- Identify potential training needs by comparing occupational profiles with projected skill trends.
+- Help users explore career paths and plan their learning.
 
-### O*NET Database
+## My contribution
 
-Used to explore occupations, skills, tasks, work activities, and technology skills associated with different job roles.
+As a member of **Team NEXORA**, I analyzed **1,470 synthetic IBM HR records** in Excel and designed the **Skill Gap & Reskilling** page in Power BI. I visualized gaps by role and skill to help identify potential training priorities.
 
-### World Economic Forum (WEF) – Future of Jobs Report 2025
+[View my dashboard page](assets/dashboards/06-skill-gap-reskilling.jpg)
 
-Used to understand future job trends, emerging skills, declining skills, and technological changes affecting the labor market.
+## Data sources
 
-> Note: The IBM HR dataset is synthetic and does not represent actual employee records from a real organization.
+| Source | Coverage | Use |
+| --- | --- | --- |
+| [IBM HR Analytics](data/ibm/) | 1,470 synthetic records, 35 original columns | Workforce analysis and attrition prediction |
+| [O*NET](data/onet/) | Occupations, skills, tasks and technologies | Occupational requirements |
+| [WEF · Future of Jobs Report 2025](data/wef/) | Employment trends and changing skill demand | Future workforce planning |
 
-## 4. Data Preparation & Processing
+## Data preparation
 
-Data preparation was performed using Python and Power Query.
+1. **Clean.** Inspect missing values and duplicate records, remove unnecessary columns and standardize names and formats.
+2. **Transform.** Prepare categorical variables, calculated features and employee groups with Python and Power Query.
+3. **Integrate.** Use [role and skill mappings](data/mappings/) to link the HR, occupational and labor market data.
 
-The main steps included:
+## Data pipeline
 
-- Inspecting and understanding the datasets.
-- Handling missing values and duplicate records.
-- Removing unnecessary columns.
-- Cleaning and standardizing column names and data formats.
-- Transforming categorical variables.
-- Creating useful calculated features and employee groups.
-- Preparing O*NET and WEF datasets for analysis.
-- Building relationships and mapping tables to connect different data sources.
-- Preparing the final datasets for Power BI and Machine Learning.
+```mermaid
+flowchart TD
+    A["IBM HR records"] --> B["Prepared HR data"]
+    B --> C["Three attrition models"]
+    C --> D["FastAPI predictions"]
+    B --> E["Power BI workforce analysis"]
+    D --> E
+    B --> F["Role and skill mapping"]
+    G["O*NET occupations"] --> F
+    H["WEF trends"] --> F
+    F --> I["Power BI skills analysis"]
+```
 
-## 5. Tools & Technologies
+## Tools and technologies
 
-- Power BI: Interactive dashboards and data visualization.
-- Python: Data cleaning, processing, and analysis.
-- Pandas: Data manipulation and preparation.
-- Scikit-learn: Machine Learning model development.
-- XGBoost: Gradient boosting model.
-- SQL: Data querying and management.
-- DAX: Measures and calculated metrics.
-- FastAPI: API development and integration.
-- GitHub: Version control and project management.
+| Area | Tools | Use |
+| --- | --- | --- |
+| Analysis | Excel, Python, pandas, SQL | Explore, clean and query workforce data |
+| Reporting | Power Query, Power BI, DAX | Transform data, model relationships and calculate indicators |
+| Machine learning | scikit-learn, XGBoost | Train and evaluate classifiers |
+| Applications | FastAPI, Python, HTML, JavaScript | Serve predictions and provide the interactive interfaces |
+| Collaboration | GitHub | Track changes and share project files |
 
-## 6. Dashboard Structure
+## Dashboard overview
 
-The Power BI dashboard consists of six main analytical pages.
+| Page | Question |
+| --- | --- |
+| 01 · Workforce Overview | How are employees distributed across roles and departments? |
+| 02 · Attrition Analysis | How do turnover rates vary by role, satisfaction and overtime? |
+| 03 · Attrition Risk (ML) | Where do the three models agree or disagree? |
+| 04 · Job & Skills Intelligence | What tasks, skills and technologies do occupations require? |
+| 05 · Future Skills & Technology Trends | Which skills and job categories are rising or declining? |
+| 06 · Skill Gap & Reskilling | Which roles and skills could benefit from further training? |
 
-### Page 1 – Workforce Overview
-- Total Employees.
-- Average Age.
-- Average Monthly Income.
-- Average Years at Company.
-- Employee distribution by department, job role, gender, age group, and job level.
+## Dashboard preview
 
-### Page 2 – Attrition Analysis
+### 01 · Workforce Overview
 
-Analyzes employee attrition patterns and explores factors associated with employees leaving the organization.
+The dashboard shows employee count, average age, monthly income and tenure, with breakdowns by job role, age, department, job level and gender.
 
-Key insights:
+![Workforce Overview with 1,470 employees and nine job roles](assets/dashboards/01-workforce-overview.jpg)
 
-- Employees who left.
-- Attrition Rate.
-- Average Job Satisfaction among employees who left.
-- Overtime analysis.
-- Attrition distribution by department and job role.
-- Comparison between overtime and non-overtime employees.
+<details>
+<summary><strong>02 · Attrition Analysis</strong></summary>
 
-### Page 3 – ML Attrition Risk
+Compare departures and attrition rates by department, job role, overtime status and job satisfaction.
 
-Uses Machine Learning models to estimate employee attrition risk.
+![Attrition analysis by department, role, overtime and satisfaction](assets/dashboards/02-attrition-analysis.jpg)
+</details>
 
-The analytical process includes:
+<details>
+<summary><strong>03 · Attrition Risk (ML)</strong></summary>
 
-- Selecting an employee.
-- Automatically loading employee information.
-- Analyzing employee characteristics.
-- Applying three Machine Learning models.
-- Estimating attrition risk.
-- Displaying risk levels.
-- Supporting management decisions through predictive insights.
+Select a sample profile, compare predictions, then inspect the factors that raised or lowered each estimate.
 
-### Page 4 – Job & Skills Intelligence
+![Three model predictions for a sample employee](assets/dashboards/03-attrition-risk.jpg)
 
-Uses O*NET data to explore occupations and understand the skills, tasks, and technologies associated with different job roles.
+![Risk factors and suggested follow-up questions](assets/dashboards/03-risk-factors.jpg)
 
-Key insights:
+![Agreement matrix comparing feature effects across the three models](assets/dashboards/03-model-comparison.jpg)
+</details>
 
-- Occupational information.
-- Required skills.
-- Work activities and tasks.
-- Technology skills.
-- Job role mapping between IBM HR Analytics and O*NET occupations.
+<details>
+<summary><strong>04 · Job &amp; Skills Intelligence</strong></summary>
 
-### Page 5 – Future Skills & Technology Trends
+Explore skill importance, required levels, technology and tasks for each occupation.
 
-Uses World Economic Forum (WEF) data to explore how jobs and skills are expected to change in the future.
+![O*NET job profiles with skills, technologies and tasks](assets/dashboards/04-job-skills-intelligence.jpg)
+</details>
 
-Key insights:
+<details>
+<summary><strong>05 · Future Skills &amp; Technology Trends</strong></summary>
 
-- Rising skills.
-- Declining skills.
-- Core skills.
-- Emerging technology trends.
-- Future workforce requirements.
+Compare projected job growth and decline, the ranking of core skills and global technology trends.
 
-### Page 6 – Future Workforce Intelligence
+![Future workforce trends and rising skills](assets/dashboards/05-future-skills.jpg)
+</details>
 
-Combines insights from O*NET and WEF to identify skill gaps and understand future workforce requirements.
+<details>
+<summary><strong>06 · Skill Gap &amp; Reskilling</strong></summary>
 
-Key insights:
+The role-by-skill matrix highlights potential gaps across nine job roles. Filters narrow the comparison by department, role, trend and gap level.
 
-- Skills gap analysis by job role.
-- Average skill gap score.
-- High-gap job roles.
-- Rising and declining skills.
-- Role and skill comparison.
-- Identification of potential training needs.
+![Skill gap scores by role and skill with a comparison matrix](assets/dashboards/06-skill-gap-reskilling.jpg)
+</details>
 
-## 7. Machine Learning Models
+## Machine learning models
 
-Three Machine Learning models were developed for employee attrition prediction:
+Three classifiers estimate attrition risk from the IBM HR data. Logistic Regression provides a linear baseline, Random Forest combines decision trees and XGBoost builds trees sequentially through gradient boosting.
 
-### Logistic Regression
+## Model performance
 
-A classification model used to estimate the probability of employee attrition based on employee characteristics.
+The [technical report](docs/technical-report.pdf) documents these evaluation results on pages 11–13. The decision thresholds come from the [model configuration](attrition-prediction/powerbi/models/meta.json).
 
-### Random Forest
+| Model | Threshold | Recall | Precision | F1 score | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Logistic Regression | 0.45 | 0.511 | **0.522** | **0.516** | **0.816** |
+| Random Forest | 0.20 | **0.596** | 0.378 | 0.463 | 0.783 |
+| XGBoost | 0.10 | **0.596** | 0.452 | 0.514 | 0.810 |
 
-An ensemble learning model that combines multiple decision trees to capture complex relationships and improve prediction performance.
+**Why these metrics?** Only 16.1% of records belong to the attrition class. Predicting that everyone stays would achieve 83.9% accuracy while missing every departure. At the selected thresholds, XGBoost matched Random Forest's recall with fewer false positives. Logistic Regression had the highest precision, F1 score and ROC-AUC.
 
-### XGBoost
+## Solo Leveling · AI career assistant
 
-A gradient boosting algorithm that builds sequential decision trees to improve predictive performance.
+The Arabic chat interface helps users explore jobs, learning resources, skills and labor market trends. In the team demonstration, a user asked about AI career paths. The assistant explained the differences between machine learning engineering, data science and research, then covered relevant mathematics and programming skills.
 
-The models are used to estimate employee attrition risk and support workforce management decisions.
+![Arabic chat showing an introductory explanation of artificial intelligence](assets/ai-assistant/chat.jpg)
 
-🔗 Try the models: [Employee Attrition Risk Prediction](https://youssef-mohamed-prog.github.io/ttrition-project/)
+<details>
+<summary><strong>Explore the detailed answer and career paths</strong></summary>
 
-## 8. Solo Leveling – AI Assistant
+![Response explaining machine learning and deep learning](assets/ai-assistant/response.jpg)
 
-Solo Leveling is an AI chat assistant designed to support career exploration and self-development through simple conversations, with an Arabic interface.
+![Discussion of career paths and skills](assets/ai-assistant/career-guidance.jpg)
+</details>
 
-### Goal
+## Results and key insights
 
-To help users understand what the labor market needs and how to develop the skills required for the jobs they want.
+| Finding | Evidence |
+| --- | --- |
+| Workforce | Average age was 37 years and average tenure was 7.01 years. |
+| Attrition | 237 of 1,470 employees left (16.1%). |
+| Overtime | Attrition was 30.5% among employees who worked overtime (127/416) and 10.4% among those who did not (110/1,054). |
+| Roles and departments | Sales Representatives had the highest role-level rate (39.8%). Sales had the highest department-level rate (20.6%). |
+| Occupational data | 910 occupations have skill data. The source includes 18,838 tasks and 8,753 distinct technologies. |
+| Future skills | 24 of 26 skills showed rising demand. AI and big data ranked first. |
+| Skills gap | The dashboard compared 21 skills. Its overall average gap was 15.5/100. Four high-gap roles covered 496 employees. |
+| Training priorities | Human Resources had the highest average role gap (17.9). Programming had the largest skill gap (20.9). |
 
-### What You Can Do
+## Recommendations
 
-- Ask about different jobs and career paths.
-- Explore labor market needs.
-- Discover the skills required for a specific job.
-- Get guidance on learning and self-development.
-- Ask questions about programming and everyday topics.
+Investigate overtime patterns within each job role, review retention practices for sales representatives and validate the estimated skills gaps with employees before setting training priorities.
 
-🔗 Try the assistant: [Solo Leveling](https://hr-assistant-vw2d.onrender.com/)
+## Repository structure
 
-## 9. Project Results & Key Insights
+| Path | Contents |
+| --- | --- |
+| [attrition-prediction/](attrition-prediction/) | API, trained models, DAX tools, HTML interface and sample records |
+| [ai-assistant/](ai-assistant/) | Career assistant and configuration notes |
+| [dashboard/](dashboard/) | Power BI report |
+| [data/](data/) | IBM, O*NET, WEF and mapping tables |
+| [docs/](docs/) | Technical report and slides |
+| [assets/](assets/) | Dashboard and chat previews |
 
-The project provides an integrated analytical environment that helps users:
+## Getting started
 
-- Understand workforce structure and employee distribution.
-- Identify attrition patterns and potential risk factors.
-- Estimate employee attrition risk using Machine Learning.
-- Explore occupational skills and technology requirements.
-- Understand future labor market trends.
-- Identify skill gaps and potential workforce training needs.
-- Support data-driven workforce planning and management decisions.
-- Get career and self-development guidance through the Solo Leveling assistant.
+Download the repository ZIP or clone it using **Code → HTTPS**. Run the following commands from the extracted project root. You can use each component independently.
 
-Turning Workforce Data into Future-Ready Decisions.
+### Power BI report
 
-Provides an overview of the current workforce through key performance indicators and interactive visualizations.
+Open [the PBIX file](dashboard/future-workforce-intelligence.pbix) in Power BI Desktop. Before refreshing, use **Transform data** to check the source paths. The [Power Query guide](docs/power-query.md) maps all 19 queries to the local CSV files. The embedded services use hosted endpoints. Starting a local server does not change those URLs.
 
-Key insights:
+### Prediction API
+
+Use Python 3.13. In Windows PowerShell, run the following commands.
+
+```powershell
+cd attrition-prediction
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app:app --port 7860
+```
+
+Open [API documentation](http://127.0.0.1:7860/docs) to inspect the request format. See the [API guide](attrition-prediction/README.md) and [three sample records](attrition-prediction/test-employees.csv). The service loads the supplied fitted models. No retraining is required.
+
+### AI assistant
+
+Open a second terminal at the project root. Set `GEMINI_API_KEY` in your local environment for live responses. Keep the key out of version control.
+
+```powershell
+cd ai-assistant
+python assistant.py
+```
+
+Open [the chat page](http://127.0.0.1:8000/) or [the health endpoint](http://127.0.0.1:8000/health). The [local assistant](ai-assistant/) and the hosted demo may differ in interface and model settings.
+
+## Project limitations
+
+The synthetic HR records illustrate associations. They cannot establish the causes of attrition. O*NET describes occupations and WEF trends are projections. Gap scores estimate potential training needs at the role level. Individual skills require direct assessment. Model scores carry uncertainty and should never serve as the sole basis for employment decisions.
+
+## Future improvements
+
+- Compare additional classifiers and evaluate calibration across thresholds.
+- Expand model explanations and test the mapping against additional workforce datasets.
+- Automate reporting checks and add continuous integration for the services.
+
+## Team and credits
+
+Team **NEXORA** developed this project as part of the Digital Egypt Pioneers Initiative (DEPI). The analysis draws on IBM HR Analytics, O*NET and the World Economic Forum's *Future of Jobs Report 2025*.
+
+## License
+
+Licensing terms for this collaborative project are pending confirmation. Third-party datasets remain subject to their respective licenses.

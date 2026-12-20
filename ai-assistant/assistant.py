@@ -2,8 +2,8 @@
 AI Assistant for the HR Analytics dashboard
 Single file. No external packages (Python standard library only).
 
-Run locally:   GEMINI_API_KEY=your_key python app.py     then open http://localhost:8000
-On Render:     Start command = python app.py   (set GEMINI_API_KEY in Environment)
+Run locally:   GEMINI_API_KEY=your_key python assistant.py     then open http://localhost:8000
+On Render:     Start command = python assistant.py   (set GEMINI_API_KEY and HOST=0.0.0.0 in Environment)
 
 Endpoints
   GET  /        chat page (embed this URL in Power BI with an iframe)
@@ -638,4 +638,4 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print("Assistant running on port %d | model=%s | image=%s | search=%s | key=%s" % (
         PORT, MODEL, IMAGE_MODEL, "on" if USE_SEARCH else "off", "set" if API_KEY else "MISSING"))
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    ThreadingHTTPServer((os.environ.get("HOST", "127.0.0.1"), PORT), Handler).serve_forever()
